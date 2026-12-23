@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e3120b">
+<title>Leaders | Robots, retirees and a revolution Are we ready for a world without work? — 经济学人精读</title>
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="精读">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root{
+    --accent:#e3120b; --accent-soft:#fdecea; --ink:#12263a; --muted:#6b7280;
+    --bg:#f4f1ec; --card:#ffffff; --line:#e6e0d8; --soft:#fbf8f3;
+    --gold:#b8860b; --green:#0f766e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 14px 64px}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+  .spacer{flex:1}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,#12263a 0%,#1d3a52 60%,#2a4a63 100%);
+    color:#fff;border-radius:0 0 20px 20px;padding:30px 24px 24px;margin:0 -14px 14px;
+    box-shadow:0 8px 30px rgba(18,38,58,.18);
+  }
+  .kicker{font-size:10px;letter-spacing:.22em;color:#f2b8b5;font-weight:700}
+  .hero h1{font-size:25px;line-height:1.32;margin:8px 0 14px;font-weight:800;letter-spacing:-.01em}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:999px;font-size:11px;color:#e8eef5}
+  .meta-chips.light .chip{background:var(--soft);border-color:var(--line);color:var(--ink)}
+
+  .notice{background:#fff8e6;border:1px solid #f0d9a8;color:#7a4a00;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+  .notice.warn{background:#fdf2f2;border-color:#f3c2c0;color:#8a1f1a}
+
+  /* Tabs */
+  .tab-bar{
+    position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;
+    background:rgba(244,241,236,.96);backdrop-filter:blur(10px);
+    padding:8px 2px;margin-bottom:4px;border-bottom:1px solid var(--line);scrollbar-width:none;
+  }
+  .tab-bar::-webkit-scrollbar{display:none}
+  .tab-btn{
+    white-space:nowrap;border:0;background:transparent;color:var(--muted);
+    padding:8px 13px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;
+    transition:background .15s,color .15s;font-family:inherit;
+  }
+  .tab-btn:hover{background:#e9e4dc;color:var(--ink)}
+  .tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(227,18,11,.25)}
+
+  /* scroll-margin 让 #tab-xxx 深链跳转时不被 50px 的 sticky 导航盖住 */
+  .tab-panel{display:none;padding-top:14px;scroll-margin-top:62px}
+  .tab-panel.active{display:block}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(18,38,58,.04)}
+  h2.section{font-size:16px;margin-bottom:12px;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+  h2.section .count{font-size:12px;font-weight:500;color:var(--muted)}
+  .prose{font-size:14.5px;line-height:1.85;color:#374151}
+
+  /* Summary */
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .point-list{list-style:none}
+  .point-list li{position:relative;padding:9px 0 9px 20px;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.7}
+  .point-list li:last-child{border-bottom:0}
+  .point-list li:before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  /* Translation */
+  .translation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;
+    padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-ghost{padding:3px 8px;font-size:11px;color:var(--muted)}
+  .para-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;transition:box-shadow .2s,border-color .2s}
+  .para-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .para-no{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+  .para-en{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.88;color:#1a2b3c}
+  .para-zh{font-size:14px;line-height:1.9;color:#4b5563;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .para-card.zh-off .para-zh{display:none}
+  .para-card.flash{animation:flash 1.8s ease}
+  @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(227,18,11,0)}25%{box-shadow:0 0 0 4px rgba(227,18,11,.22)}}
+  .w{cursor:pointer;border-bottom:1px dotted rgba(227,18,11,.45);border-radius:2px}
+  .w:hover{background:var(--accent-soft)}
+  .w.hit{background:#ffe08a;box-shadow:0 0 0 2px #ffe08a}
+
+  /* Tables */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vocab-table{width:100%;border-collapse:collapse;font-size:13px}
+  .vocab-table th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+  .vocab-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .vocab-table tbody tr:last-child td{border-bottom:0}
+  .vocab-row[data-para]{cursor:pointer;transition:background .12s}
+  .vocab-row[data-para]:hover{background:var(--soft)}
+  .word-col{font-weight:800;color:var(--accent);white-space:nowrap}
+  .stars{color:var(--gold);white-space:nowrap}
+  .context-col{color:#6b7280;font-size:12px;min-width:220px}
+  .rc-table td{font-size:12px;white-space:nowrap}
+
+  /* Long sentences */
+  .ls-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff;cursor:pointer;transition:border-color .15s}
+  .ls-card:hover{border-color:#cfc7bb}
+  .ls-card[data-para].flash{animation:flash 1.8s ease}
+  .ls-sentence{font-family:Georgia,serif;font-size:15.5px;line-height:1.8;color:#1a2b3c}
+  .ls-zh{font-size:13.5px;color:#6b7280;margin-top:8px}
+  .struct{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px}
+  .struct dt{font-weight:800;color:var(--accent);font-size:11px;margin-top:7px}
+  .struct dt:first-child{margin-top:0}
+  .struct dd{color:#4b5563;margin-bottom:2px;line-height:1.7}
+
+  .mini-card{border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:10px;background:#fff}
+  .mini-card:last-child{margin-bottom:0}
+  .mini-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .mini-card p{font-size:13.5px;color:#4b5563;line-height:1.75;margin-bottom:4px}
+  .mini-card blockquote{border-left:3px solid var(--accent);background:var(--soft);padding:8px 12px;margin:8px 0;font-family:Georgia,serif;font-size:13.5px;color:#374151;border-radius:0 6px 6px 0}
+  .role-badge{font-size:10px;font-weight:800;color:#fff;background:var(--green);padding:2px 7px;border-radius:999px}
+  .fact-row{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .fact-row:last-child{border-bottom:0}
+  .fact-row[data-para]{cursor:pointer}
+  .fact-row[data-para]:hover{background:var(--soft)}
+  .fact-data{white-space:nowrap;font-weight:800;color:var(--accent);font-size:12px;background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+
+  /* Recitation */
+  .rc-chunk{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .rc-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .rc-no{font-weight:800;color:var(--accent);font-size:12px}
+  .rc-size{font-size:11px;color:var(--muted)}
+  .rc-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:#4b5563}
+  .rc-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .rc-text{padding:12px 14px;font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.9}
+  .rc-hint{padding:0 14px 11px;font-size:12px;color:var(--muted)}
+  .rc-hint b{color:var(--gold)}
+  .rc-zh{display:none;padding:10px 14px 13px;background:#fbf8f3;border-top:1px dashed var(--line);font-size:14px;color:#4b5563;line-height:1.8}
+  .rc-chunk.zh-on .rc-zh{display:block}
+  .rc-chunk.blanked .rc-text{display:none}
+  .rc-cover{display:none;padding:22px 14px;text-align:center;color:var(--muted);font-size:13px}
+  .rc-chunk.blanked .rc-cover{display:block}
+
+  .checkin-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .progress{display:flex;align-items:center;gap:8px;flex:1;min-width:200px}
+  .progress-bar{flex:1;height:8px;background:#eee;border-radius:999px;overflow:hidden}
+  .progress-bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .progress-text{font-size:12px;color:var(--muted);white-space:nowrap}
+  .day-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+  .day-row:last-child{border-bottom:0}
+  .day-label{font-size:12.5px;font-weight:700;min-width:150px}
+  .day-tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px}
+  .tag.learn{background:#e8f5f2;color:var(--green)}
+  .tag.review{background:var(--accent-soft);color:var(--accent)}
+  .js-day-check.done{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* Stats */
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 10px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--accent);line-height:1.2}
+  .stat span{font-size:11px;color:var(--muted)}
+
+  /* Tooltip */
+  #tip{position:fixed;z-index:100;max-width:300px;background:var(--ink);color:#fff;border-radius:9px;padding:10px 12px;font-size:12.5px;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+  #tip .tip-word{font-weight:800;font-size:14px;margin-bottom:1px}
+  #tip .tip-stars{color:#ffd166;font-size:11px;margin-bottom:4px}
+  #tip .tip-note{color:#dbe4ec}
+
+  @media (max-width:700px){
+    .summary-grid{grid-template-columns:1fr}
+    .hero h1{font-size:21px}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .vocab-table thead{display:none}
+    .vocab-table, .vocab-table tbody, .vocab-table tr, .vocab-table td{display:block;width:100%}
+    .vocab-table tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:8px 10px;background:#fff}
+    .vocab-table td{border:0;padding:4px 0}
+    .vocab-table td:before{content:attr(data-label);display:inline-block;min-width:64px;color:var(--muted);font-size:11px}
+    .context-col{min-width:0}
+  }
+  @media print{
+    body{background:#fff}
+    .tab-bar,.translation-toolbar,.rc-btn,.checkin-controls{display:none!important}
+    .hero{background:#fff!important;color:#000;box-shadow:none;padding:0 0 12px;margin:0 0 8px;border-bottom:2px solid #000}
+    .hero .kicker{color:#000}
+    .hero .chip{background:#fff;border-color:#999;color:#000}
+    .tab-panel{display:block!important;page-break-inside:avoid}
+    .tab-panel:before{content:attr(data-label);display:block;font-size:18px;font-weight:800;margin:20px 0 8px;padding-bottom:4px;border-bottom:2px solid #000;color:#000}
+    .para-card,.rc-chunk,.card{box-shadow:none;break-inside:avoid}
+    .para-zh,.rc-zh{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">THE ECONOMIST · 精读</div>
+    <h1>Leaders | Robots, retirees and a revolution Are we ready for a world without work?</h1>
+    <div class="meta-chips">
+      <span class="chip">上传文件</span>
+      <span class="chip">1042 词</span>
+      <span class="chip">2 段</span>
+      <span class="chip">2026-12-23</span>
+      <span class="chip">分析 51s</span>
+      <span class="chip">¥0.0329</span>
+    </div>
+  </header>
+
+  
+  
+
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-btn active" data-tab="tab-summary">总结</button>
+    <button class="tab-btn" data-tab="tab-translation">对照翻译</button>
+    <button class="tab-btn" data-tab="tab-language">词汇长句</button>
+    <button class="tab-btn" data-tab="tab-decon">写作拆解</button>
+    <button class="tab-btn" data-tab="tab-background">背景观点</button>
+    <button class="tab-btn" data-tab="tab-apply">实际应用</button>
+    <button class="tab-btn" data-tab="tab-recite">背诵</button>
+    <button class="tab-btn" data-tab="tab-stats">统计</button>
+  </nav>
+
+  <!-- 总结 -->
+  <div class="tab-panel active" id="tab-summary" data-label="总结">
+    <div class="summary-grid">
+      <section class="card">
+        <h2 class="section">中文要点</h2>
+        <ul class="point-list">
+          <li>文章假设AI乐观派正确，即AI与机器人终将带来极大丰裕、人类无需为钱工作，并追问那时人们将如何度日。</li><li>作者指出多数人其实喜欢工作，因为工作带来收入、目的感、成就感、地位、同事情谊，以及市场社会所需的“温和商业”习惯。</li><li>为寻找线索，作者对比卡塔尔公民的补贴式安逸与硅谷技术精英的主动过度工作，认为两者都只是不完美的参照。</li><li>作者反驳“未来将像旧贵族宫廷般充满阴谋”的悲观预测，认为普遍丰裕会消除旧贵族式风险，生活可能更像舒适健康的退休。</li><li>退休者能在志愿服务、手工、体育、社团和宗教中找到非货币回报，这提示社会规范会随工作经济学变化而适应。</li><li>但作者警告变化速度可能空前之快，收益初期分布不均，失业者有时间也有动机上街抗议，政府应现在就开始准备。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2 class="section">English Key Points</h2>
+        <ul class="point-list">
+          <li>The article brackets the AI-doom debate and asks what happens if optimists are right that AI and robots will one day end scarcity and make paid work unnecessary.</li><li>It argues that people value work for more than money: purpose, accomplishment, status, camaraderie and the social habit of thinking about what others want.</li><li>It uses Qatar&#39;s subsidised citizens and Silicon Valley&#39;s rich workaholics as imperfect clues to how people might respond to abundance.</li><li>It rejects the pessimistic analogy to premodern courts, arguing that universal plenty would remove the old aristocratic risks of losing wealth or one&#39;s head.</li><li>It suggests a more optimistic scenario in which life resembles a comfortable retirement, with people finding non-monetary rewards in volunteering, crafts, sport and religion.</li><li>It concludes that norms will adapt but the transition may be unprecedentedly fast and politically explosive, so governments should prepare now.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- 对照翻译 -->
+  <div class="tab-panel" id="tab-translation" data-label="对照翻译">
+    <div class="translation-toolbar">
+      <div class="muted small">英文在上、中文在下；点生词表任意一行可跳转到对应段落。</div>
+      <button class="btn" id="toggleAllZh" type="button">隐藏译文</button>
+    </div>
+    <div id="translationList">
+      
+      <article class="para-card" id="para-1" data-para="1">
+        <div class="para-head">
+          <span class="para-no">§1</span>
+          <span class="muted small">26 words</span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost js-toggle-zh" type="button">译</button>
+        </div>
+        <p class="para-en">Leaders | Robots, retirees and a revolution Are we ready for a world without work? If the optimists are right about AI, brace yourselves Dec 17th 2026</p>
+        <p class="para-zh">社论 | 机器人、退休者与一场革命：我们准备好迎接一个没有工作的世界了吗？如果乐观主义者对人工智能的判断没错，那就做好准备吧。2026年12月17日</p>
+      </article>
+      
+      <article class="para-card" id="para-2" data-para="2">
+        <div class="para-head">
+          <span class="para-no">§2</span>
+          <span class="muted small">1016 words</span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost js-toggle-zh" type="button">译</button>
+        </div>
+        <p class="para-en">Set aside, for a moment, the debate about whether artificial intelligence will <span class="w" data-vid="v1" data-w="go rogue">go rogue</span> and cause a <span class="w" data-vid="v2" data-w="cataclysm">cataclysm</span>. (The Economist will return to that topic soon.) Suppose, instead, that the optimists are right: that AI will one day end scarcity. At some point, perhaps in five years, perhaps in 50, a combination of AI and robots will deliver fabulous abundance to all, without the need for any human to <span class="w" data-vid="v3" data-w="punch a clock">punch a clock</span>. What then? Such a future has many appealing features. Ever-smarter machines would deliver <span class="w" data-vid="v4" data-w="copious">copious</span> technological breakthroughs—and pizza. Servant droids would do the dishes; recursively self-improving AI would constantly generate better versions of itself—and every other useful product.Governments could spread the bounty, perhaps by giving citizens a stake in the most successful tech firms. Eventually, the world would wave goodbye to poverty, cancer and long commutes. Yet that leaves a troubling question: if AI takes nearly all the jobs, what will people do all day? Asked about a hypothetical future in which there is no need to work, people <span class="w" data-vid="v5" data-w="recoil">recoil</span>. A whopping 65% of Americans say they don’t like the idea, and only 20% say they do, making it less popular than Russell Brand and only slightly more so than Congress. The pope rejects it too.Work, he says, “enhances the dignity of our lives” and is therefore “a requirement of the human condition”. That is certainly true for many people today, for whom toiling to support themselves or their families is an essential source of pride and satisfaction.How might that change in a future where most paid work is unnecessary? For clues we dispatched a correspondent to two places where many people do not have to work much. In Qatar, a gas-rich Gulf monarchy, citizens live fairly contentedly in <span class="w" data-vid="v7" data-w="state-subsidised ease">state-subsidised ease</span> while all the hard jobs are done by temporary migrants. In Silicon Valley, many techies are so rich already that they need not work—yet they choose to work practically all the time. Techies and Qataris took different paths to wealth. One group relied on brains and ambition, the other struck gas before they developed a tradition of <span class="w" data-vid="v8" data-w="bourgeois striving">bourgeois striving</span>. So they are doubtless an imperfect guide to how humanity in general might respond to abundance. Still, their examples do suggest that in a world of AI-generated plenty, some people will keep furiously toiling and competing, some will relax on the sofa with a pineapple smoothie and a hyper-realistic video game, and the rest will fall somewhere between the two extremes. Most people today like their jobs: in America 89% find them enjoyable at least some of the time and 84% find them fulfilling, according to Pew, a pollster. Naturally, they like getting paid, which in our hypothetical scenario ceases to matter much. However, many also find that work gives them a sense of purpose and accomplishment, which they cherish both for its own sake and because it confers status. At parties in modern societies, the first question anyone asks is: “What do you do?” Replying “I’m a layabout”tends not to impress. People usually like their co-workers, too, and gain pleasure from the <span class="w" data-vid="v9" data-w="camaraderie">camaraderie</span> of an office or factory. Also, there is a broad social benefit of what Montesquieu, a French philosopher, called “<span class="w" data-vid="v10" data-w="doux commerce">doux commerce</span>”: the idea that a market economy fosters a habit of thinking about what other people want, and this makes for a less selfish society. Some <span class="w" data-vid="v11" data-w="crystal-ball gazers">crystal-ball gazers</span> predict that a future world of vast resources and not much work will resemble the aristocracies of old. People will still compete ferociously for the assets and <span class="w" data-vid="v12" data-w="status-markers">status-markers</span> that will remain scarce, such as land in central London, membership of exclusive clubs, or elite romantic partners. And just as in the Tudor or Bourbon courts, success will depend on specifically human traits, such as charisma, <span class="w" data-vid="v13" data-w="guile">guile</span> and the ability to build and exploit relationships with other, preferably powerful, human beings. A future of “Wolf Hall”-style <span class="w" data-vid="v14" data-w="intrigue">intrigue</span> and backstabbing sounds grim. Yet such predictions are probably too pessimistic. Premodern aristocracies were tiny islands of <span class="w" data-vid="v16" data-w="opulence">opulence</span> in an ocean of <span class="w" data-vid="v15" data-w="penury">penury</span>. Courtiers who displeased the king could easily lose their wealth or even their heads. In a future of universal plenty, that danger would disappear. Consider a more optimistic scenario, in which life becomes more like a comfortable, healthy retirement. Today, the unemployed are less happy than average, but the retired are more so. When the involuntarily jobless pass retirement age, they tend to cheer up, since their social status changes. If not working for money became the norm, as it is for pensioners, it would eventually lose its <span class="w" data-vid="v17" data-w="stigma">stigma</span> and be psychologically easier to handle. Prosperous retired people today are often adept at finding the non-monetary benefits of work, such as self-respect and social connection, in other activities. They volunteer. They join committees. They find a sense of achievement in making things by hand, whether growing their own grapes or upholstering chairs. They compete energetically at sports, games and organising village art festivals. They join choirs to mangle old tunes and make new friends. Many retired folk also <span class="w" data-vid="v18" data-w="rekindle">rekindle</span> their attachment to religion. In a world where paid work no longer offers purpose, more people may seek it in scripture. Other scenarios are plausible, far more than can be listed here. But two points are worth noting. As the economics of work changes, social norms will adapt, as they have during previous technological upheavals. The results need not, in the long run, be catastrophic. However, the pace of change is likely to be unprecedentedly fast, and that could make AI even more politically explosive than, say, the Industrial Revolution was. The benefits will not, at first, be evenly spread, either within countries or—given the high concentration of AI firms in a tiny number of places—between them.Workers everywhere who lose their jobs will have both time and motive to take to the streets in protest. Governments should prepare for a <span class="w" data-vid="v20" data-w="turbulent transition">turbulent transition</span>. The time to start thinking about it is now.</p>
+        <p class="para-zh">暂时把人工智能是否会失控并引发灾难的争论放在一边。（《经济学人》很快会回到这个话题。）相反，假设乐观主义者是对的：人工智能终有一天会终结稀缺。在某个时刻，也许是五年后，也许是50年后，人工智能与机器人的结合将为所有人带来惊人的富足，而无需任何人打卡上班。那又会怎样？这样的未来有许多吸引人的特点。越来越聪明的机器将带来大量技术突破——还有披萨。仆人机器人会洗碗；递归式自我改进的人工智能会不断生成更好的自身版本——以及每一种其他有用产品。政府可以分配这些财富，或许通过让公民持有最成功科技公司的股份。最终，世界将告别贫困、癌症和漫长的通勤。然而，这留下了一个令人不安的问题：如果人工智能承担了几乎所有工作，人们整天会做什么？当被问及一个无需工作的假想未来时，人们会退缩。高达65%的美国人表示不喜欢这个想法，只有20%的人表示喜欢，这使得它比拉塞尔·布兰德还不受欢迎，只比国会稍微受欢迎一点。教皇也拒绝这一想法。他说，工作“提升了我们生活的尊严”，因此是“人类境况的一项要求”。对今天的许多人来说，这当然是真的，对他们而言，为养活自己或家人而辛勤劳作是自豪感和满足感的重要来源。在大多数有偿工作都不必要的未来，这种情况会如何改变？为了寻找线索，我们派了一名记者前往两个许多人不必怎么工作的地方。在卡塔尔这个富含天然气的海湾君主国，公民在国家补贴的安逸中相当满足地生活，而所有艰苦的工作都由临时移民完成。在硅谷，许多技术人员已经富到不必工作——然而他们却选择几乎一直工作。技术人员和卡塔尔人走上了不同的致富道路。一个群体依靠头脑和雄心，另一个群体在形成资产阶级奋斗传统之前就发现了天然气。因此，他们无疑不能完美地指导整个人类可能如何应对富足。不过，他们的例子确实表明，在人工智能创造富足的世界里，有些人会继续拼命劳作和竞争，有些人会躺在沙发上，喝着菠萝冰沙、玩着超逼真电子游戏放松，其余的人则介于这两个极端之间。今天大多数人都喜欢自己的工作：根据民调机构皮尤的数据，在美国，89%的人至少有时觉得工作令人愉快，84%的人觉得工作有成就感。自然，他们喜欢获得报酬，而在我们的假想情景中，这一点不再那么重要。然而，许多人也发现工作赋予他们目标感和成就感，他们珍视这一点，既为了它本身，也因为它带来地位。在现代社会的派对上，任何人问的第一个问题都是：“你是做什么的？”回答“我是个游手好闲的人”往往不会给人留下深刻印象。人们通常也喜欢自己的同事，并从办公室或工厂的同志情谊中获得乐趣。此外，法国哲学家孟德斯鸠所说的“温和商业”具有广泛的社会效益：市场经济培养了一种思考他人想要什么的习惯，这造就了一个不那么自私的社会。一些预言家预测，一个资源丰富、工作不多的未来世界将类似于旧时的贵族阶层。人们仍将激烈争夺那些仍将稀缺的资产和地位标志，比如伦敦市中心的土地、专属俱乐部的会员资格或精英恋爱对象。正如在都铎或波旁宫廷中一样，成功将取决于特定的人类特质，比如魅力、狡黠，以及与其他（最好是强大的）人建立和利用关系的能力。一个充满《狼厅》式阴谋和背后捅刀的未来听起来很严峻。然而，这样的预测可能过于悲观。前现代贵族阶层是贫困海洋中的微小富裕孤岛。惹国王不快的朝臣很容易失去财富，甚至丢掉脑袋。在普遍富足的未来，这种危险将消失。考虑一个更乐观的情景，生活变得更像舒适、健康的退休生活。今天，失业者不如普通人幸福，但退休者则更幸福。当非自愿失业者到了退休年龄，他们往往会振作起来，因为他们的社会地位改变了。如果不为钱工作成为常态，就像养老金领取者那样，它最终会失去污名，在心理上也更容易应对。今天富裕的退休人员往往善于在其他活动中找到工作的非金钱好处，比如自尊和社会联系。他们做志愿者。他们加入委员会。他们从手工制作东西中找到成就感，无论是自己种葡萄还是给椅子装软垫。他们在体育、游戏和组织乡村艺术节方面充满活力地竞争。他们加入合唱团，把老曲子唱得走调，并结交新朋友。许多退休人士还重新燃起对宗教的依恋。在一个有偿工作不再提供目标的世界里，更多人可能会在经文中寻求目标。其他情景也是可能的，远多于这里能列出的。但有两点值得注意。随着工作的经济学发生变化，社会规范将适应，就像在以前的技术剧变中那样。从长远来看，结果不一定是灾难性的。然而，变化的步伐可能空前迅速，这可能使人工智能在政治上比工业革命更具爆炸性。起初，好处不会均匀分布，无论是在国家内部，还是在国家之间——考虑到人工智能公司高度集中在极少数地方。各地失去工作的工人将有时间和动机走上街头抗议。政府应为动荡的过渡做好准备。现在就该开始思考这个问题了。</p>
+      </article>
+      
+    </div>
+  </div>
+
+  <!-- 词汇长句 -->
+  <div class="tab-panel" id="tab-language" data-label="词汇长句">
+    <section class="card">
+      <h2 class="section">重点词汇 <span class="count">20 条</span></h2>
+      <p class="muted small" style="margin-bottom:10px">点击任意一行跳到原文段落并高亮；点原文中的虚线下划线词可查看释义。</p>
+      <div class="table-scroll">
+        <table class="vocab-table">
+          <thead><tr><th>单词 / 短语</th><th>难度</th><th>原文语境</th><th>中文注释</th></tr></thead>
+          <tbody>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v1" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">go rogue</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Set aside, for a moment, the debate about whether artificial intelligence will go rogue and cause a cataclysm.</td>
+              <td data-label="注释">失控、叛变、行为脱离控制；go rogue 原指动物离群或人脱离组织自行其是，此处指 AI 脱离人类控制。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v2" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">cataclysm</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Set aside, for a moment, the debate about whether artificial intelligence will go rogue and cause a cataclysm.</td>
+              <td data-label="注释">大灾难、剧变；常指自然或社会层面的毁灭性事件，比 disaster 更书面、更宏大。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v3" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">punch a clock</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">At some point, perhaps in five years, perhaps in 50, a combination of AI and robots will deliver fabulous abundance to all, without the need for any human to punch a clock.</td>
+              <td data-label="注释">打卡上班；punch a clock 是习语，指按考勤钟记录上下班时间，引申为“做有固定工时的受雇工作”。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v4" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">copious</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Ever-smarter machines would deliver copious technological breakthroughs—and pizza.</td>
+              <td data-label="注释">大量的、丰富的；常与 copious amounts of 搭配，书面语色彩强，此处带幽默意味。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v5" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">recoil</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Asked about a hypothetical future in which there is no need to work, people recoil.</td>
+              <td data-label="注释">退缩、反感、本能地抗拒；recoil from sth 表示对某事产生强烈抵触，此处为不及物用法。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v6" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">toil</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">That is certainly true for many people today, for whom toiling to support themselves or their families is an essential source of pride and satisfaction.</td>
+              <td data-label="注释">辛勤劳作、苦干；toil 强调长时间辛苦劳动，比 work 更带艰辛意味，可作动词或名词。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v7" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">state-subsidised ease</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">In Qatar, a gas-rich Gulf monarchy, citizens live fairly contentedly in state-subsidised ease while all the hard jobs are done by temporary migrants.</td>
+              <td data-label="注释">国家补贴下的安逸生活；state-subsidised 为“国家补贴的”，ease 指舒适、无忧的状态，是《经济学人》常见的政策描写搭配。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v8" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">bourgeois striving</td>
+              <td class="stars" data-label="难度">★★★</td>
+              <td class="context-col" data-label="语境">One group relied on brains and ambition, the other struck gas before they developed a tradition of bourgeois striving.</td>
+              <td data-label="注释">中产阶级式的奋斗精神；bourgeois 指资产阶级/中产的，striving 指努力向上、追求成功的劲头，带社会学色彩。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v9" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">camaraderie</td>
+              <td class="stars" data-label="难度">★★★</td>
+              <td class="context-col" data-label="语境">People usually like their co-workers, too, and gain pleasure from the camaraderie of an office or factory.</td>
+              <td data-label="注释">同志情谊、同事情谊；指群体成员间的亲密友好关系，常与 the camaraderie of 搭配。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v10" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">doux commerce</td>
+              <td class="stars" data-label="难度">★★★</td>
+              <td class="context-col" data-label="语境">Also, there is a broad social benefit of what Montesquieu, a French philosopher, called “doux commerce”: the idea that a market economy fosters a habit of thinking about what other people want, and this makes for a less selfish society.</td>
+              <td data-label="注释">“温和的商业”（法语）；孟德斯鸠提出的概念，指商业交往使人学会体察他人需求，从而软化社会风气。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v11" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">crystal-ball gazers</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Some crystal-ball gazers predict that a future world of vast resources and not much work will resemble the aristocracies of old.</td>
+              <td data-label="注释">预言家、预测者；crystal-ball gazer 字面为“盯着水晶球看的人”，带调侃意味，指做未来预测的人。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v12" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">status-markers</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">People will still compete ferociously for the assets and status-markers that will remain scarce, such as land in central London, membership of exclusive clubs, or elite romantic partners.</td>
+              <td data-label="注释">地位标志物；指用来显示社会身份的稀缺物品或资格，如房产、俱乐部会员资格等。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v13" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">guile</td>
+              <td class="stars" data-label="难度">★★★</td>
+              <td class="context-col" data-label="语境">And just as in the Tudor or Bourbon courts, success will depend on specifically human traits, such as charisma, guile and the ability to build and exploit relationships with other, preferably powerful, human beings.</td>
+              <td data-label="注释">狡黠、机诈；指为达到目的而使用的巧妙欺骗手段，常与 charisma 并列描述人际竞争中的特质。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v14" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">intrigue</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">A future of “Wolf Hall”-style intrigue and backstabbing sounds grim.</td>
+              <td data-label="注释">阴谋、密谋；此处指宫廷式的勾心斗角，与 backstabbing（背后捅刀）并列。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v15" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">penury</td>
+              <td class="stars" data-label="难度">★★★</td>
+              <td class="context-col" data-label="语境">Premodern aristocracies were tiny islands of opulence in an ocean of penury.</td>
+              <td data-label="注释">贫困、赤贫；书面语，常与 opulence（富足）形成对比，构成修辞上的对照。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v16" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">opulence</td>
+              <td class="stars" data-label="难度">★★★</td>
+              <td class="context-col" data-label="语境">Premodern aristocracies were tiny islands of opulence in an ocean of penury.</td>
+              <td data-label="注释">富足、奢华；指财富充裕、生活豪华的状态，与 penury 构成反义对照。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v17" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">stigma</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">If not working for money became the norm, as it is for pensioners, it would eventually lose its stigma and be psychologically easier to handle.</td>
+              <td data-label="注释">污名、耻辱标记；lose its stigma 表示“不再被视为不光彩”，是社会政策讨论中的高频词。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v18" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">rekindle</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Many retired folk also rekindle their attachment to religion.</td>
+              <td data-label="注释">重新点燃、重新唤起；常与 attachment/interest/relationship 搭配，表示恢复曾经的情感或联系。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v19" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">upheaval</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">As the economics of work changes, social norms will adapt, as they have during previous technological upheavals.</td>
+              <td data-label="注释">剧变、大动荡；technological upheavals 指技术带来的社会结构性剧变，是《经济学人》常用表达。</td>
+            </tr>
+          
+            <tr class="vocab-row" data-para="2" data-vid="v20" tabindex="0" role="button">
+              <td class="word-col" data-label="单词">turbulent transition</td>
+              <td class="stars" data-label="难度">★★☆</td>
+              <td class="context-col" data-label="语境">Governments should prepare for a turbulent transition.</td>
+              <td data-label="注释">动荡的过渡期；turbulent 指混乱不稳定的，transition 指转型过渡，常用于政策与改革语境。</td>
+            </tr>
+          
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section">长难句拆解 <span class="count">8 句</span></h2>
+      
+      <div class="ls-card" data-para="2" data-sid="s1" tabindex="0" role="button">
+        <p class="ls-sentence">Suppose, instead, that the optimists are right: that AI will one day end scarcity.</p>
+        <p class="ls-zh">相反，不妨假设乐观主义者是对的：人工智能终有一天会终结稀缺。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>Suppose that the optimists are right</dd>
+          
+          <dt>从句</dt>
+          <dd><div><b>名词性从句</b> — that the optimists are right<span class="muted">（作 suppose 的宾语从句）</span></div><div><b>名词性从句</b> — that AI will one day end scarcity<span class="muted">（以冒号引出，进一步解释 optimists are right 的具体内容，作同位性说明）</span></div></dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>副词</b> — instead<span class="muted">（修饰 Suppose，表示与前文“搁置争论”相对，转而假设另一种情形）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>难点在于冒号后的第二个 that 从句并非与第一个并列作宾语，而是对“乐观主义者正确”这一判断的具体展开，读时要把冒号理解为“即”。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s2" tabindex="0" role="button">
+        <p class="ls-sentence">In Qatar, a gas-rich Gulf monarchy, citizens live fairly contentedly in state-subsidised ease while all the hard jobs are done by temporary migrants.</p>
+        <p class="ls-zh">在卡塔尔这个天然气资源丰富、由国家补贴维持安逸生活的海湾君主国，公民生活得相当惬意，而所有苦活都由临时移民承担。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>citizens live fairly contentedly in state-subsidised ease</dd>
+          
+          <dt>从句</dt>
+          <dd><div><b>状语从句</b> — while all the hard jobs are done by temporary migrants<span class="muted">（表示对比，说明公民安逸生活与外来劳工承担苦活之间的反差）</span></div></dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>同位语</b> — a gas-rich Gulf monarchy<span class="muted">（修饰 Qatar，补充说明卡塔尔的国家性质）</span></div><div><b>介词短语</b> — in state-subsidised ease<span class="muted">（修饰 live，说明生活的状态与来源）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>同位语插在主语前容易打断阅读，可先跳过 a gas-rich Gulf monarchy 抓住主干 citizens live...，再看 while 引出的对比。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s3" tabindex="0" role="button">
+        <p class="ls-sentence">Still, their examples do suggest that in a world of AI-generated plenty, some people will keep furiously toiling and competing, some will relax on the sofa with a pineapple smoothie and a hyper-realistic video game, and the rest will fall somewhere between the two extremes.</p>
+        <p class="ls-zh">不过，他们的例子确实表明，在一个人工智能带来充裕物资的世界里，有些人会继续拼命劳作和竞争，有些人会躺在沙发上，喝着菠萝冰沙、玩着超逼真电子游戏，其余人则介于这两个极端之间。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>their examples do suggest that...</dd>
+          
+          <dt>从句</dt>
+          <dd><div><b>名词性从句</b> — that in a world of AI-generated plenty, some people will keep furiously toiling and competing, some will relax on the sofa with a pineapple smoothie and a hyper-realistic video game, and the rest will fall somewhere between the two extremes<span class="muted">（作 suggest 的宾语从句，内部包含三个并列分句）</span></div></dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>介词短语</b> — in a world of AI-generated plenty<span class="muted">（修饰 宾语从句中的三个分句，设定假设情境）</span></div><div><b>副词</b> — furiously<span class="muted">（修饰 toiling and competing，强调拼命程度）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>do suggest 中的 do 是强调用法；宾语从句很长，需按 some...some...and the rest... 的三段并列结构切分。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s4" tabindex="0" role="button">
+        <p class="ls-sentence">However, many also find that work gives them a sense of purpose and accomplishment, which they cherish both for its own sake and because it confers status.</p>
+        <p class="ls-zh">然而，许多人也发现工作能给他们带来目标感和成就感，他们珍视这种感觉，既因为它本身有价值，也因为它能赋予地位。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>many also find that work gives them a sense of purpose and accomplishment</dd>
+          
+          <dt>从句</dt>
+          <dd><div><b>名词性从句</b> — that work gives them a sense of purpose and accomplishment<span class="muted">（作 find 的宾语从句）</span></div><div><b>定语从句</b> — which they cherish both for its own sake and because it confers status<span class="muted">（修饰 a sense of purpose and accomplishment，说明人们珍视它的原因）</span></div><div><b>状语从句</b> — because it confers status<span class="muted">（与 for its own sake 并列，说明珍视的第二个原因）</span></div></dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>介词短语</b> — both for its own sake<span class="muted">（修饰 cherish，表示“为其本身之故”）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>难点是 which 从句中 both...and... 连接了两个不同性质的成分：介词短语 for its own sake 与 because 从句，需注意并列层级。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s5" tabindex="0" role="button">
+        <p class="ls-sentence">Also, there is a broad social benefit of what Montesquieu, a French philosopher, called “doux commerce”: the idea that a market economy fosters a habit of thinking about what other people want, and this makes for a less selfish society.</p>
+        <p class="ls-zh">此外，法国哲学家孟德斯鸠所说的“温和的商业”还具有广泛的社会益处：市场经济会培养人们去思考他人需求的习惯，而这有助于形成一个不那么自私的社会。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>there is a broad social benefit of what Montesquieu called “doux commerce”</dd>
+          
+          <dt>从句</dt>
+          <dd><div><b>名词性从句</b> — what Montesquieu, a French philosopher, called “doux commerce”<span class="muted">（作介词 of 的宾语，指孟德斯鸠所称的概念）</span></div><div><b>名词性从句</b> — that a market economy fosters a habit of thinking about what other people want<span class="muted">（作 the idea 的同位语从句，解释该概念的内容）</span></div><div><b>名词性从句</b> — what other people want<span class="muted">（作介词 about 的宾语）</span></div></dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>同位语</b> — a French philosopher<span class="muted">（修饰 Montesquieu）</span></div><div><b>并列分句</b> — and this makes for a less selfish society<span class="muted">（修饰 与前句并列，说明该观念的社会效果）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>冒号后的 the idea that... 是对 doux commerce 的同位解释，不是新句子；this 指代前面整个 that 从句所述内容。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s6" tabindex="0" role="button">
+        <p class="ls-sentence">And just as in the Tudor or Bourbon courts, success will depend on specifically human traits, such as charisma, guile and the ability to build and exploit relationships with other, preferably powerful, human beings.</p>
+        <p class="ls-zh">而且，正如在都铎王朝或波旁王朝的宫廷中一样，成功将取决于人类特有的品质，比如魅力、机诈，以及与他人（最好是权势人物）建立并利用关系的能力。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>success will depend on specifically human traits</dd>
+          
+          <dt>从句</dt>
+          <dd><div><b>状语从句（省略式）</b> — just as in the Tudor or Bourbon courts<span class="muted">（表示类比，省略了 it was，意为“正如在都铎或波旁宫廷中那样”）</span></div></dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>介词短语</b> — such as charisma, guile and the ability to build and exploit relationships with other, preferably powerful, human beings<span class="muted">（修饰 specifically human traits，举例说明）</span></div><div><b>插入语</b> — preferably powerful<span class="muted">（修饰 other human beings，表示“最好是有权势的人”）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>just as 引导的是省略句，需补出 it was；preferably powerful 是插入定语，读时先跳过它抓住 relationships with other human beings。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s7" tabindex="0" role="button">
+        <p class="ls-sentence">Prosperous retired people today are often adept at finding the non-monetary benefits of work, such as self-respect and social connection, in other activities.</p>
+        <p class="ls-zh">如今富裕的退休人士往往善于在其他活动中找到工作的非金钱收益，比如自尊和社会联系。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>Prosperous retired people today are often adept at finding the non-monetary benefits of work in other activities</dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>介词短语</b> — such as self-respect and social connection<span class="muted">（修饰 the non-monetary benefits of work，举例说明）</span></div><div><b>介词短语</b> — in other activities<span class="muted">（修饰 finding，说明在何处找到这些非金钱收益）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>难点是 such as 插入语把 finding 的宾语与其地点状语 in other activities 隔开，阅读时要还原为 finding...in other activities。</dd>
+        </dl>
+      </div>
+      
+      <div class="ls-card" data-para="2" data-sid="s8" tabindex="0" role="button">
+        <p class="ls-sentence">The benefits will not, at first, be evenly spread, either within countries or—given the high concentration of AI firms in a tiny number of places—between them.</p>
+        <p class="ls-zh">起初，这些好处不会均匀分配，无论在一国之内还是在国家之间都是如此——考虑到人工智能企业高度集中在极少数地方，这一点尤其明显。</p>
+        <dl class="struct">
+          <dt>主干</dt><dd>The benefits will not, at first, be evenly spread</dd>
+          
+          
+          <dt>修饰成分</dt>
+          <dd><div><b>插入语</b> — at first<span class="muted">（修饰 will not be evenly spread，限定时间范围）</span></div><div><b>并列介词短语</b> — either within countries or...between them<span class="muted">（修饰 be evenly spread，说明分配不均的两个维度）</span></div><div><b>介词短语（作原因状语）</b> — given the high concentration of AI firms in a tiny number of places<span class="muted">（修饰 between them，解释国家之间分配不均的原因）</span></div></dd>
+          
+          <dt>理解要点</dt><dd>破折号插入的 given... 是原因状语，修饰的是 between them 这一部分；either...or... 连接的是 within countries 与 between them 两个介词短语。</dd>
+        </dl>
+      </div>
+      
+    </section>
+  </div>
+
+  <!-- 写作拆解 -->
+  <div class="tab-panel" id="tab-decon" data-label="写作拆解">
+    <section class="card">
+      <h2 class="section">写法总览</h2>
+      <p class="prose">这是一篇典型的《经济学人》社论式前瞻文章：先设一个大胆假设（AI终结稀缺），再层层追问“然后呢”，用民调、教宗言论、卡塔尔与硅谷的对比案例、历史类比和退休者行为来论证，最后落到政策警示。风格是冷静、带点英式幽默，善用具体细节和短句制造节奏。</p>
+    </section>
+    <section class="card">
+      <h2 class="section">结构拆解 <span class="count">8 部分</span></h2>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">引入</span>
+          <b>搁置末日论，设定乐观假设</b>
+          <span class="muted small">§1 · §2</span>
+        </div>
+        <p><b>论点</b>　先不谈AI失控的灾难，假设乐观派正确：AI与机器人终将带来极大丰裕，人类无需打卡上班。</p>
+        <p><b>论据</b>　以“perhaps in five years, perhaps in 50”给出时间跨度，并描绘仆人机器人洗碗、递归自我改进AI等图景。</p>
+        <p><b>写法</b>　先设边界（set aside）再设假设，用具体意象把抽象未来具象化。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">提出论点</span>
+          <b>丰裕的诱人图景与棘手问题</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　丰裕未来有很多吸引人的特征，但留下一个令人不安的问题：如果AI拿走几乎所有工作，人们整天做什么？</p>
+        <p><b>论据</b>　列举技术突破、披萨、政府分配红利、告别贫困与癌症等好处，随后用“Yet that leaves a troubling question”转折。</p>
+        <p><b>写法</b>　先扬后抑的转折结构，用“Yet”制造张力。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">论证</span>
+          <b>人们为何抗拒“无需工作”</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　多数人反感无需工作的未来，因为工作被视为尊严与人生条件的一部分。</p>
+        <p><b>论据</b>　65%的美国人说不喜欢、仅20%说喜欢；教宗称工作“enhances the dignity of our lives”。</p>
+        <p><b>写法</b>　民调数据加权威引语，并用“less popular than Russell Brand and only slightly more so than Congress”的幽默比较强化印象。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">例证</span>
+          <b>两个不完美但有用的参照地</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　卡塔尔公民的补贴式安逸与硅谷技术精英的主动过度工作，说明丰裕之下人们可能走向不同极端。</p>
+        <p><b>论据</b>　卡塔尔靠天然气与临时移民承担苦活；硅谷技术人已富到不必工作却几乎一直在工作。</p>
+        <p><b>写法</b>　双案例对比，并主动承认样本不完美（“an imperfect guide”），增强可信度。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">论证</span>
+          <b>工作除了钱还给人什么</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　即使收入不再重要，工作仍提供目的感、成就感、地位、同事情谊，以及市场社会所需的“温和商业”习惯。</p>
+        <p><b>论据</b>　Pew数据显示89%美国人至少有时觉得工作愉快、84%觉得有成就感；引用孟德斯鸠的“doux commerce”；用派对开场白“What do you do?”作例。</p>
+        <p><b>写法</b>　数据、哲学引语与生活场景并置，把抽象价值落到日常细节。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">转折</span>
+          <b>反驳“新贵族宫廷”悲观论</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　有人预测未来会像旧贵族那样为稀缺资产和地位激烈竞争，但作者认为这种预测过于悲观。</p>
+        <p><b>论据</b>　旧贵族是贫困海洋中的小岛，失宠者可能丢财富甚至丢脑袋；普遍丰裕下这种危险会消失。</p>
+        <p><b>写法</b>　历史类比加反类比，用“Wolf Hall”-style intrigue 的文学意象制造画面感后再拆解。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">论证</span>
+          <b>更乐观的“退休式”未来</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　生活可能更像舒适健康的退休：不工作一旦成为常态，就会失去污名，心理上更容易接受。</p>
+        <p><b>论据</b>　失业者不如平均幸福，但退休者更幸福；退休者通过志愿服务、委员会、手工、体育、合唱、宗教找到自尊与社交连接。</p>
+        <p><b>写法</b>　用“退休者”这一现成群体做思想实验，列举大量具体活动增强说服力。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <span class="role-badge">结论</span>
+          <b>两点提醒与政策结论</b>
+          <span class="muted small">§2</span>
+        </div>
+        <p><b>论点</b>　社会规范会适应，但变化速度可能空前之快，收益初期分布不均，政府应现在就开始准备。</p>
+        <p><b>论据</b>　AI企业高度集中在极少数地方；失业者既有时间也有动机上街抗议。</p>
+        <p><b>写法</b>　用“two points are worth noting”收束全文，最后以短句“The time to start thinking about it is now.”作结。</p>
+      </div>
+      
+    </section>
+    <section class="card">
+      <h2 class="section">可借鉴的写作技巧 <span class="count">6 个</span></h2>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <b>先设边界再设假设</b>
+          <span class="muted small">§2</span>
+        </div>
+        <blockquote>Set aside, for a moment, the debate about whether artificial intelligence will go rogue and cause a cataclysm.</blockquote>
+        <p class="muted">把读者从熟悉的末日争论中拉出来，为后面的乐观假设腾出讨论空间。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <b>先扬后抑的转折</b>
+          <span class="muted small">§2</span>
+        </div>
+        <blockquote>Yet that leaves a troubling question: if AI takes nearly all the jobs, what will people do all day?</blockquote>
+        <p class="muted">在描绘丰裕好处后突然抛出核心难题，制造张力并引导全文。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <b>幽默比较强化数据印象</b>
+          <span class="muted small">§2</span>
+        </div>
+        <blockquote>making it less popular than Russell Brand and only slightly more so than Congress</blockquote>
+        <p class="muted">用流行文化参照让民调数字更生动、更有记忆点。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <b>双案例对比并自认不完美</b>
+          <span class="muted small">§2</span>
+        </div>
+        <blockquote>So they are doubtless an imperfect guide to how humanity in general might respond to abundance.</blockquote>
+        <p class="muted">先给对比案例再主动承认局限，既提供线索又避免过度概括，增强论证可信度。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <b>历史类比加反类比</b>
+          <span class="muted small">§2</span>
+        </div>
+        <blockquote>Premodern aristocracies were tiny islands of opulence in an ocean of penury.</blockquote>
+        <p class="muted">用旧贵族宫廷的意象建立悲观预测，再用“普遍丰裕”拆解它，形成论证上的攻防。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head">
+          <b>用现成群体做思想实验</b>
+          <span class="muted small">§2</span>
+        </div>
+        <blockquote>Consider a more optimistic scenario, in which life becomes more like a comfortable, healthy retirement.</blockquote>
+        <p class="muted">把遥远未来类比为读者熟悉的退休生活，降低理解门槛并增强代入感。</p>
+      </div>
+      
+    </section>
+  </div>
+
+  <!-- 背景观点 -->
+  <div class="tab-panel" id="tab-background" data-label="背景观点">
+    <section class="card">
+      <h2 class="section">事件背景</h2>
+      <p class="prose">文章发表于2026年12月，正值生成式AI与机器人技术快速推进、关于AI是否会导致大规模失业的公共讨论升温之际。政策界与舆论场同时存在“AI末日论”和“AI丰裕论”两种叙事，文章选择搁置前者、检验后者的社会后果。</p>
+    </section>
+    <section class="card">
+      <h2 class="section">关键事实与数据</h2>
+      
+      <div class="fact-row" data-para="2" tabindex="0" role="button">
+        <div>民调显示多数美国人不喜欢“无需工作”的未来。</div>
+        <span class="fact-data">65%不喜欢，仅20%喜欢</span>
+      </div>
+      
+      <div class="fact-row" data-para="2" tabindex="0" role="button">
+        <div>多数美国人至少有时觉得工作愉快，并认为工作有成就感。</div>
+        <span class="fact-data">89%觉得愉快，84%觉得有成就感（Pew）</span>
+      </div>
+      
+      <div class="fact-row" data-para="2" tabindex="0" role="button">
+        <div>卡塔尔公民在政府补贴下生活安逸，苦活由临时移民承担。</div>
+        
+      </div>
+      
+      <div class="fact-row" data-para="2" tabindex="0" role="button">
+        <div>硅谷许多技术精英已富到不必工作，却几乎一直在工作。</div>
+        
+      </div>
+      
+      <div class="fact-row" data-para="2" tabindex="0" role="button">
+        <div>教宗认为工作提升人的尊严，是人生条件的要求。</div>
+        
+      </div>
+      
+      <div class="fact-row" data-para="2" tabindex="0" role="button">
+        <div>AI企业高度集中在极少数地方，收益初期在国家之间分布不均。</div>
+        
+      </div>
+      
+    </section>
+    <section class="card">
+      <h2 class="section">作者立场</h2>
+      <p class="prose">作者整体持审慎乐观态度：不认为无需工作的未来必然灾难，相信社会规范会像历次技术变革那样适应；但强调过渡速度可能空前之快、收益分布不均，政治风险高，因此政府应提前准备。隐含判断是：与其争论AI是否末日，不如现在就开始设计过渡政策。</p>
+      <h2 class="section" style="margin-top:16px">启示</h2>
+      <p class="prose">对政策制定者而言，需要提前思考再分配、社会保障、社区与志愿活动支持、以及应对失业者抗议的政治机制；对企业而言，AI收益高度集中意味着声誉与监管压力上升；对个人而言，工作之外的意义来源（社群、手工、体育、宗教）将变得更重要。</p>
+    </section>
+  </div>
+
+  <!-- 实际应用 -->
+  <div class="tab-panel" id="tab-apply" data-label="实际应用">
+    <section class="card">
+      <h2 class="section">可操作技能 <span class="count">5 个</span></h2>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>先设边界再设假设的论证开场</b></div>
+        <p>写作或发言时，先用一句话把争议最大的分支搁置，再明确一个可讨论的假设，避免一开始就陷入立场之争。</p>
+        <blockquote>写AI政策评论时，先写“先不谈AI失控的风险”，再假设“AI将大幅提升生产率”，然后讨论分配问题。</blockquote>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>先扬后抑制造张力</b></div>
+        <p>先列举目标方案的好处，再用“然而”抛出核心难题，让读者自然跟着问题走。</p>
+        <blockquote>介绍远程办公时，先讲节省通勤、提升效率，再问“但团队信任和新人培养怎么办？”</blockquote>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>用具体生活场景替代抽象价值</b></div>
+        <p>讲“工作带来地位”时，不要只下定义，而是写一个读者熟悉的场景。</p>
+        <blockquote>写“工作身份很重要”时，用“聚会上别人第一句问‘你是做什么的’”来呈现。</blockquote>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>主动承认案例局限以增强可信度</b></div>
+        <p>引用案例后加一句“这只是不完美的参照”，既显示诚实，也防止读者用反例推翻全文。</p>
+        <blockquote>用两家公司对比说明管理风格后，补一句“样本有限，但能提供线索”。</blockquote>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>用短句收束全文</b></div>
+        <p>结尾用一句简短、带行动指向的话收束，避免拖沓。</p>
+        <blockquote>报告结尾写“现在就该开始准备。”</blockquote>
+      </div>
+      
+    </section>
+    <section class="card">
+      <h2 class="section">思维模型 <span class="count">5 个</span></h2>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>思想实验式假设检验</b></div>
+        <p>先接受一个极端假设，再推演其社会后果，而不是先判断假设真假。</p>
+        <p class="muted"><b>怎么用：</b>讨论争议性技术或政策时，用“假设它真的实现，然后呢”来打开讨论。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>双案例对比加局限声明</b></div>
+        <p>用两个极端案例照亮中间地带，同时承认样本不完美。</p>
+        <p class="muted"><b>怎么用：</b>需要解释复杂社会反应时，找两个方向相反的案例对比，再补一句局限。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>历史类比与反类比</b></div>
+        <p>先用历史类比建立直觉，再指出类比失效的条件，避免被类比带偏。</p>
+        <p class="muted"><b>怎么用：</b>当有人用历史预测未来时，追问“这次的关键条件是否相同”。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>用现成群体做未来预演</b></div>
+        <p>找一个已经生活在“类似未来”中的群体，观察其行为来推测普遍化后的样子。</p>
+        <p class="muted"><b>怎么用：</b>预测新常态时，先找当前的小众群体作为“先行样本”。</p>
+      </div>
+      
+      <div class="mini-card">
+        <div class="mini-head"><b>过渡速度与分布不均的双重风险框架</b></div>
+        <p>评估技术变革时，不只看最终结果，还看变化速度和收益分布。</p>
+        <p class="muted"><b>怎么用：</b>做政策或商业判断时，同时问“多快”和“谁先受益”。</p>
+      </div>
+      
+    </section>
+  </div>
+
+  <!-- 背诵 -->
+  <div class="tab-panel" id="tab-recite" data-label="背诵">
+    <section class="card">
+      <h2 class="section">背诵建议</h2>
+      <p class="prose">全文按“设问—乐观设想—现实样本—工作意义—贵族类比—退休类比—结论”推进。长句在破折号、分号处换气；用 scarcity、Qatar、Silicon Valley、doux commerce、aristocracies、retirement、transition 等关键词串起全文。</p>
+      <div class="meta-chips light" style="margin-top:12px">
+        <span class="chip">23 块</span>
+        <span class="chip">每块 25-70 词</span>
+        <span class="chip">预计 12 分钟背一遍</span>
+        <span class="chip">复习 D+1/2/4/7/15</span>
+        <span class="chip">每天新背 4 块</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section">原文分块 <span class="count">23 块</span></h2>
+      <p class="muted small" style="margin-bottom:10px">先通读英文；需要时点「显示翻译」；点「遮住自测」检查记忆。</p>
+      
+      <article class="rc-chunk" id="chunk-1">
+        <div class="rc-head">
+          <span class="rc-no">块 1</span>
+          <span class="rc-size">26 words · §1</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Leaders | Robots, retirees and a revolution Are we ready for a world without work? If the optimists are right about AI, brace yourselves Dec 17th 2026</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> Leaders, optimists, brace</div>
+        <div class="rc-zh">社论 | 机器人、退休者与一场革命：我们准备好迎接一个没有工作的世界了吗？如果乐观主义者对人工智能的判断没错，那就做好准备吧。2026年12月17日</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-2">
+        <div class="rc-head">
+          <span class="rc-no">块 2</span>
+          <span class="rc-size">40 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Set aside, for a moment, the debate about whether artificial intelligence will go rogue and cause a cataclysm. (The Economist will return to that topic soon.) Suppose, instead, that the optimists are right: that AI will one day end scarcity.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> go rogue, cataclysm, scarcity</div>
+        <div class="rc-zh">暂且搁置人工智能是否会失控并引发大灾难的争论。（《经济学人》很快会回到这个话题。）不妨假设乐观主义者是对的：人工智能终有一天会终结稀缺。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-3">
+        <div class="rc-head">
+          <span class="rc-no">块 3</span>
+          <span class="rc-size">34 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">At some point, perhaps in five years, perhaps in 50, a combination of AI and robots will deliver fabulous abundance to all, without the need for any human to punch a clock. What then?</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> five years, abundance, punch a clock</div>
+        <div class="rc-zh">在某个时刻，也许五年后，也许五十年后，人工智能与机器人的结合将为所有人带来惊人的富足，而无需任何人打卡上班。那又会怎样？</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-4">
+        <div class="rc-head">
+          <span class="rc-no">块 4</span>
+          <span class="rc-size">39 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Such a future has many appealing features. Ever-smarter machines would deliver copious technological breakthroughs—and pizza. Servant droids would do the dishes; recursively self-improving AI would constantly generate better versions of itself—and every other useful product.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> appealing, breakthroughs, servant droids</div>
+        <div class="rc-zh">这样的未来有许多吸引人的特征。越来越聪明的机器会带来大量技术突破——还有披萨。仆从机器人会洗碗；递归自我改进的人工智能会不断生成更好的自身版本——以及每一种其他有用产品。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-5">
+        <div class="rc-head">
+          <span class="rc-no">块 5</span>
+          <span class="rc-size">48 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Governments could spread the bounty, perhaps by giving citizens a stake in the most successful tech firms. Eventually, the world would wave goodbye to poverty, cancer and long commutes. Yet that leaves a troubling question: if AI takes nearly all the jobs, what will people do all day?</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> bounty, stake, troubling question</div>
+        <div class="rc-zh">政府可以分配这份丰厚的成果，也许让公民持有最成功科技公司的股份。最终，世界将告别贫困、癌症和漫长的通勤。但这留下一个令人不安的问题：如果人工智能夺走几乎所有工作，人们整天会做什么？</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-6">
+        <div class="rc-head">
+          <span class="rc-no">块 6</span>
+          <span class="rc-size">52 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Asked about a hypothetical future in which there is no need to work, people recoil. A whopping 65% of Americans say they don’t like the idea, and only 20% say they do, making it less popular than Russell Brand and only slightly more so than Congress. The pope rejects it too.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> recoil, 65%, pope</div>
+        <div class="rc-zh">当被问及一个无需工作的假想未来时，人们会退缩。高达65%的美国人说他们不喜欢这个想法，只有20%的人说喜欢，这使它比拉塞尔·布兰德还不受欢迎，只比国会稍微受欢迎一点。教皇也拒绝这一想法。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-7">
+        <div class="rc-head">
+          <span class="rc-no">块 7</span>
+          <span class="rc-size">43 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Work, he says, “enhances the dignity of our lives” and is therefore “a requirement of the human condition”. That is certainly true for many people today, for whom toiling to support themselves or their families is an essential source of pride and satisfaction.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> dignity, human condition, pride</div>
+        <div class="rc-zh">他说，工作“提升我们生活的尊严”，因此是“人类生存状态的一项要求”。对今天的许多人来说，这当然是真的：为养活自己或家人而辛勤劳作，是自豪感和满足感的重要来源。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-8">
+        <div class="rc-head">
+          <span class="rc-no">块 8</span>
+          <span class="rc-size">56 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">How might that change in a future where most paid work is unnecessary? For clues we dispatched a correspondent to two places where many people do not have to work much. In Qatar, a gas-rich Gulf monarchy, citizens live fairly contentedly in state-subsidised ease while all the hard jobs are done by temporary migrants.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> clues, Qatar, temporary migrants</div>
+        <div class="rc-zh">在大多数有偿工作都不必要的未来，这种情况会如何改变？为了寻找线索，我们派了一名记者前往两个许多人不必怎么工作的地方。在卡塔尔这个天然气资源丰富的海湾君主国，公民靠国家补贴过着相当安逸满足的生活，而所有艰苦的工作都由临时移民完成。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-9">
+        <div class="rc-head">
+          <span class="rc-no">块 9</span>
+          <span class="rc-size">50 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">In Silicon Valley, many techies are so rich already that they need not work—yet they choose to work practically all the time. Techies and Qataris took different paths to wealth. One group relied on brains and ambition, the other struck gas before they developed a tradition of bourgeois striving.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> Silicon Valley, different paths, bourgeois</div>
+        <div class="rc-zh">在硅谷，许多科技从业者已经富到不必工作——但他们却选择几乎一直工作。科技从业者和卡塔尔人走上了不同的致富道路。一群人依靠头脑和雄心，另一群人则是在形成中产阶级奋斗传统之前就发现了天然气。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-10">
+        <div class="rc-head">
+          <span class="rc-no">块 10</span>
+          <span class="rc-size">63 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">So they are doubtless an imperfect guide to how humanity in general might respond to abundance. Still, their examples do suggest that in a world of AI-generated plenty, some people will keep furiously toiling and competing, some will relax on the sofa with a pineapple smoothie and a hyper-realistic video game, and the rest will fall somewhere between the two extremes.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> imperfect guide, extremes, smoothie</div>
+        <div class="rc-zh">因此，他们无疑不能完美地指引人类整体会如何回应富足。不过，他们的例子确实表明，在人工智能创造富足的世界里，有些人会继续拼命劳作和竞争，有些人会端着菠萝冰沙、玩着超逼真电子游戏在沙发上放松，其余人则介于这两个极端之间。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-11">
+        <div class="rc-head">
+          <span class="rc-no">块 11</span>
+          <span class="rc-size">42 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Most people today like their jobs: in America 89% find them enjoyable at least some of the time and 84% find them fulfilling, according to Pew, a pollster. Naturally, they like getting paid, which in our hypothetical scenario ceases to matter much.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> Pew, fulfilling, getting paid</div>
+        <div class="rc-zh">今天大多数人都喜欢自己的工作：根据民调机构皮尤的数据，在美国，89%的人至少有时觉得工作令人愉快，84%的人觉得工作有成就感。自然，他们喜欢拿到报酬，而在我们的假想情景中，这一点不再那么重要。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-12">
+        <div class="rc-head">
+          <span class="rc-no">块 12</span>
+          <span class="rc-size">51 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">However, many also find that work gives them a sense of purpose and accomplishment, which they cherish both for its own sake and because it confers status. At parties in modern societies, the first question anyone asks is: “What do you do?” Replying “I’m a layabout”tends not to impress.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> purpose, status, layabout</div>
+        <div class="rc-zh">然而，许多人也发现工作给他们带来目标感和成就感，他们珍视这一点，既因为它本身，也因为它赋予地位。在现代社会的聚会上，任何人问的第一个问题都是：“你是做什么的？”回答“我是个游手好闲的人”往往不会给人留下好印象。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-13">
+        <div class="rc-head">
+          <span class="rc-no">块 13</span>
+          <span class="rc-size">58 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">People usually like their co-workers, too, and gain pleasure from the camaraderie of an office or factory. Also, there is a broad social benefit of what Montesquieu, a French philosopher, called “doux commerce”: the idea that a market economy fosters a habit of thinking about what other people want, and this makes for a less selfish society.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> camaraderie, Montesquieu, doux commerce</div>
+        <div class="rc-zh">人们通常也喜欢自己的同事，并从办公室或工厂的同事情谊中获得乐趣。此外，法国哲学家孟德斯鸠所说的“温和商业”还有广泛的社会益处：市场经济培养出思考他人需求的习惯，而这造就了一个不那么自私的社会。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-14">
+        <div class="rc-head">
+          <span class="rc-no">块 14</span>
+          <span class="rc-size">51 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Some crystal-ball gazers predict that a future world of vast resources and not much work will resemble the aristocracies of old. People will still compete ferociously for the assets and status-markers that will remain scarce, such as land in central London, membership of exclusive clubs, or elite romantic partners.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> crystal-ball, aristocracies, scarce</div>
+        <div class="rc-zh">一些预言家预测，一个资源丰富而工作不多的未来世界将类似旧时的贵族阶层。人们仍会为那些依然稀缺的资产和地位标志激烈竞争，比如伦敦市中心的土地、高级俱乐部的会员资格，或精英恋爱对象。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-15">
+        <div class="rc-head">
+          <span class="rc-no">块 15</span>
+          <span class="rc-size">45 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">And just as in the Tudor or Bourbon courts, success will depend on specifically human traits, such as charisma, guile and the ability to build and exploit relationships with other, preferably powerful, human beings. A future of “Wolf Hall”-style intrigue and backstabbing sounds grim.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> Tudor, charisma, Wolf Hall</div>
+        <div class="rc-zh">正如在都铎或波旁宫廷中一样，成功将取决于人类特有的特质，比如魅力、狡黠，以及建立并利用与他人（最好是权势人物）关系的能力。一个充满《狼厅》式阴谋和背后捅刀的未来听起来很阴暗。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-16">
+        <div class="rc-head">
+          <span class="rc-no">块 16</span>
+          <span class="rc-size">43 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Yet such predictions are probably too pessimistic. Premodern aristocracies were tiny islands of opulence in an ocean of penury. Courtiers who displeased the king could easily lose their wealth or even their heads. In a future of universal plenty, that danger would disappear.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> pessimistic, opulence, heads</div>
+        <div class="rc-zh">然而，这类预测可能过于悲观。前现代贵族阶层是贫困汪洋中的富裕小岛。惹国王不快的朝臣很容易失去财富，甚至丢掉脑袋。在普遍富足的未来，这种危险将消失。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-17">
+        <div class="rc-head">
+          <span class="rc-no">块 17</span>
+          <span class="rc-size">46 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Consider a more optimistic scenario, in which life becomes more like a comfortable, healthy retirement. Today, the unemployed are less happy than average, but the retired are more so. When the involuntarily jobless pass retirement age, they tend to cheer up, since their social status changes.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> retirement, unemployed, cheer up</div>
+        <div class="rc-zh">考虑一个更乐观的情景：生活变得更像舒适、健康的退休生活。今天，失业者比一般人更不快乐，但退休者则更快乐。当非自愿失业者过了退休年龄，他们往往会振作起来，因为他们的社会地位改变了。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-18">
+        <div class="rc-head">
+          <span class="rc-no">块 18</span>
+          <span class="rc-size">50 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">If not working for money became the norm, as it is for pensioners, it would eventually lose its stigma and be psychologically easier to handle. Prosperous retired people today are often adept at finding the non-monetary benefits of work, such as self-respect and social connection, in other activities.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> norm, stigma, non-monetary</div>
+        <div class="rc-zh">如果不为钱工作成为常态，就像对养老金领取者那样，它最终会失去污名，在心理上也更容易应对。今天富裕的退休者往往善于在其他活动中找到工作的非金钱益处，比如自尊和社会联系。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-19">
+        <div class="rc-head">
+          <span class="rc-no">块 19</span>
+          <span class="rc-size">46 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">They volunteer. They join committees. They find a sense of achievement in making things by hand, whether growing their own grapes or upholstering chairs. They compete energetically at sports, games and organising village art festivals. They join choirs to mangle old tunes and make new friends.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> volunteer, committees, choirs</div>
+        <div class="rc-zh">他们做志愿者。他们加入委员会。他们从手工制作中获得成就感，无论是自己种葡萄还是给椅子装软垫。他们在体育、游戏和组织乡村艺术节上精力充沛地竞争。他们加入合唱团，把老歌跑调地唱出来，并结交新朋友。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-20">
+        <div class="rc-head">
+          <span class="rc-no">块 20</span>
+          <span class="rc-size">43 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Many retired folk also rekindle their attachment to religion. In a world where paid work no longer offers purpose, more people may seek it in scripture. Other scenarios are plausible, far more than can be listed here. But two points are worth noting.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> religion, scripture, two points</div>
+        <div class="rc-zh">许多退休者还重新燃起对宗教的依恋。在一个有偿工作不再提供目标的世界里，更多人可能会在经文中寻找目标。其他情景也是可能的，远多于这里能列出的。但有两点值得注意。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-21">
+        <div class="rc-head">
+          <span class="rc-no">块 21</span>
+          <span class="rc-size">53 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">As the economics of work changes, social norms will adapt, as they have during previous technological upheavals. The results need not, in the long run, be catastrophic. However, the pace of change is likely to be unprecedentedly fast, and that could make AI even more politically explosive than, say, the Industrial Revolution was.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> social norms, upheavals, explosive</div>
+        <div class="rc-zh">随着工作的经济学发生变化，社会规范将会适应，就像在以往的技术剧变中那样。从长远看，结果未必是灾难性的。然而，变化的速度可能前所未有地快，这可能使人工智能在政治上比工业革命更具爆炸性。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-22">
+        <div class="rc-head">
+          <span class="rc-no">块 22</span>
+          <span class="rc-size">47 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">The benefits will not, at first, be evenly spread, either within countries or—given the high concentration of AI firms in a tiny number of places—between them.Workers everywhere who lose their jobs will have both time and motive to take to the streets in protest.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> evenly spread, concentration, protest</div>
+        <div class="rc-zh">起初，好处不会均匀分布，无论在一国之内，还是在国家之间——鉴于人工智能公司高度集中在极少数地方。各地失去工作的劳动者将既有时间也有动机走上街头抗议。</div>
+      </article>
+      
+      <article class="rc-chunk" id="chunk-23">
+        <div class="rc-head">
+          <span class="rc-no">块 23</span>
+          <span class="rc-size">16 words · §2</span>
+          <span class="spacer"></span>
+          <button class="rc-btn js-toggle-chunk-zh" type="button">显示翻译</button>
+          <button class="rc-btn js-blank" type="button">遮住自测</button>
+        </div>
+        <p class="rc-text">Governments should prepare for a turbulent transition. The time to start thinking about it is now.</p>
+        <div class="rc-cover">试着背出这一块，再点「遮住自测」恢复。</div>
+        <div class="rc-hint"><b>提示</b> turbulent transition, now</div>
+        <div class="rc-zh">各国政府应当为动荡的转型做好准备。现在就该开始思考这件事了。</div>
+      </article>
+      
+    </section>
+
+    <section class="card">
+      <h2 class="section">逐块复习表</h2>
+      <div class="table-scroll">
+        <table class="vocab-table rc-table">
+          <thead>
+            <tr>
+              <th>块</th><th>学习日</th>
+              <th>D+1</th><th>D+2</th><th>D+4</th><th>D+7</th><th>D+15</th>
+            </tr>
+          </thead>
+          <tbody>
+          
+            <tr>
+              <td><b>1</b></td>
+              <td>2026-12-23</td>
+              <td>2026-12-24</td><td>2026-12-25</td><td>2026-12-27</td><td>2026-12-30</td><td>2027-01-07</td>
+            </tr>
+          
+            <tr>
+              <td><b>2</b></td>
+              <td>2026-12-23</td>
+              <td>2026-12-24</td><td>2026-12-25</td><td>2026-12-27</td><td>2026-12-30</td><td>2027-01-07</td>
+            </tr>
+          
+            <tr>
+              <td><b>3</b></td>
+              <td>2026-12-23</td>
+              <td>2026-12-24</td><td>2026-12-25</td><td>2026-12-27</td><td>2026-12-30</td><td>2027-01-07</td>
+            </tr>
+          
+            <tr>
+              <td><b>4</b></td>
+              <td>2026-12-23</td>
+              <td>2026-12-24</td><td>2026-12-25</td><td>2026-12-27</td><td>2026-12-30</td><td>2027-01-07</td>
+            </tr>
+          
+            <tr>
+              <td><b>5</b></td>
+              <td>2026-12-24</td>
+              <td>2026-12-25</td><td>2026-12-26</td><td>2026-12-28</td><td>2026-12-31</td><td>2027-01-08</td>
+            </tr>
+          
+            <tr>
+              <td><b>6</b></td>
+              <td>2026-12-24</td>
+              <td>2026-12-25</td><td>2026-12-26</td><td>2026-12-28</td><td>2026-12-31</td><td>2027-01-08</td>
+            </tr>
+          
+            <tr>
+              <td><b>7</b></td>
+              <td>2026-12-24</td>
+              <td>2026-12-25</td><td>2026-12-26</td><td>2026-12-28</td><td>2026-12-31</td><td>2027-01-08</td>
+            </tr>
+          
+            <tr>
+              <td><b>8</b></td>
+              <td>2026-12-24</td>
+              <td>2026-12-25</td><td>2026-12-26</td><td>2026-12-28</td><td>2026-12-31</td><td>2027-01-08</td>
+            </tr>
+          
+            <tr>
+              <td><b>9</b></td>
+              <td>2026-12-25</td>
+              <td>2026-12-26</td><td>2026-12-27</td><td>2026-12-29</td><td>2027-01-01</td><td>2027-01-09</td>
+            </tr>
+          
+            <tr>
+              <td><b>10</b></td>
+              <td>2026-12-25</td>
+              <td>2026-12-26</td><td>2026-12-27</td><td>2026-12-29</td><td>2027-01-01</td><td>2027-01-09</td>
+            </tr>
+          
+            <tr>
+              <td><b>11</b></td>
+              <td>2026-12-25</td>
+              <td>2026-12-26</td><td>2026-12-27</td><td>2026-12-29</td><td>2027-01-01</td><td>2027-01-09</td>
+            </tr>
+          
+            <tr>
+              <td><b>12</b></td>
+              <td>2026-12-25</td>
+              <td>2026-12-26</td><td>2026-12-27</td><td>2026-12-29</td><td>2027-01-01</td><td>2027-01-09</td>
+            </tr>
+          
+            <tr>
+              <td><b>13</b></td>
+              <td>2026-12-26</td>
+              <td>2026-12-27</td><td>2026-12-28</td><td>2026-12-30</td><td>2027-01-02</td><td>2027-01-10</td>
+            </tr>
+          
+            <tr>
+              <td><b>14</b></td>
+              <td>2026-12-26</td>
+              <td>2026-12-27</td><td>2026-12-28</td><td>2026-12-30</td><td>2027-01-02</td><td>2027-01-10</td>
+            </tr>
+          
+            <tr>
+              <td><b>15</b></td>
+              <td>2026-12-26</td>
+              <td>2026-12-27</td><td>2026-12-28</td><td>2026-12-30</td><td>2027-01-02</td><td>2027-01-10</td>
+            </tr>
+          
+            <tr>
+              <td><b>16</b></td>
+              <td>2026-12-26</td>
+              <td>2026-12-27</td><td>2026-12-28</td><td>2026-12-30</td><td>2027-01-02</td><td>2027-01-10</td>
+            </tr>
+          
+            <tr>
+              <td><b>17</b></td>
+              <td>2026-12-27</td>
+              <td>2026-12-28</td><td>2026-12-29</td><td>2026-12-31</td><td>2027-01-03</td><td>2027-01-11</td>
+            </tr>
+          
+            <tr>
+              <td><b>18</b></td>
+              <td>2026-12-27</td>
+              <td>2026-12-28</td><td>2026-12-29</td><td>2026-12-31</td><td>2027-01-03</td><td>2027-01-11</td>
+            </tr>
+          
+            <tr>
+              <td><b>19</b></td>
+              <td>2026-12-27</td>
+              <td>2026-12-28</td><td>2026-12-29</td><td>2026-12-31</td><td>2027-01-03</td><td>2027-01-11</td>
+            </tr>
+          
+            <tr>
+              <td><b>20</b></td>
+              <td>2026-12-27</td>
+              <td>2026-12-28</td><td>2026-12-29</td><td>2026-12-31</td><td>2027-01-03</td><td>2027-01-11</td>
+            </tr>
+          
+            <tr>
+              <td><b>21</b></td>
+              <td>2026-12-28</td>
+              <td>2026-12-29</td><td>2026-12-30</td><td>2027-01-01</td><td>2027-01-04</td><td>2027-01-12</td>
+            </tr>
+          
+            <tr>
+              <td><b>22</b></td>
+              <td>2026-12-28</td>
+              <td>2026-12-29</td><td>2026-12-30</td><td>2027-01-01</td><td>2027-01-04</td><td>2027-01-12</td>
+            </tr>
+          
+            <tr>
+              <td><b>23</b></td>
+              <td>2026-12-28</td>
+              <td>2026-12-29</td><td>2026-12-30</td><td>2027-01-01</td><td>2027-01-04</td><td>2027-01-12</td>
+            </tr>
+          
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="checkin">
+      <h2 class="section">每日打卡</h2>
+      <div class="checkin-controls">
+        <div class="progress">
+          <div class="progress-bar"><i id="progressFill"></i></div>
+          <span class="progress-text" id="progressText">0 / 21 天</span>
+        </div>
+      </div>
+      <div class="day-list" id="dayList">
+        
+        <div class="day-row">
+          <span class="day-label">第 1 天 · 2026-12-23</span>
+          <span class="day-tags">
+            <span class="tag learn">新背 1,2,3,4</span>
+            
+          </span>
+          <button class="rc-btn js-day-check" data-day="1" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 2 天 · 2026-12-24</span>
+          <span class="day-tags">
+            <span class="tag learn">新背 5,6,7,8</span>
+            <span class="tag review">复习 1,2,3,4</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="2" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 3 天 · 2026-12-25</span>
+          <span class="day-tags">
+            <span class="tag learn">新背 9,10,11,12</span>
+            <span class="tag review">复习 1,2,3,4,5,6,7,8</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="3" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 4 天 · 2026-12-26</span>
+          <span class="day-tags">
+            <span class="tag learn">新背 13,14,15,16</span>
+            <span class="tag review">复习 5,6,7,8,9,10,11,12</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="4" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 5 天 · 2026-12-27</span>
+          <span class="day-tags">
+            <span class="tag learn">新背 17,18,19,20</span>
+            <span class="tag review">复习 1,2,3,4,9,10,11,12,13,14,15,16</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="5" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 6 天 · 2026-12-28</span>
+          <span class="day-tags">
+            <span class="tag learn">新背 21,22,23</span>
+            <span class="tag review">复习 5,6,7,8,13,14,15,16,17,18,19,20</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="6" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 7 天 · 2026-12-29</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 9,10,11,12,17,18,19,20,21,22,23</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="7" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 8 天 · 2026-12-30</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 1,2,3,4,13,14,15,16,21,22,23</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="8" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 9 天 · 2026-12-31</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 5,6,7,8,17,18,19,20</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="9" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 10 天 · 2027-01-01</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 9,10,11,12,21,22,23</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="10" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 11 天 · 2027-01-02</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 13,14,15,16</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="11" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 12 天 · 2027-01-03</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 17,18,19,20</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="12" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 13 天 · 2027-01-04</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 21,22,23</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="13" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 14 天 · 2027-01-05</span>
+          <span class="day-tags">
+            
+            
+          </span>
+          <button class="rc-btn js-day-check" data-day="14" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 15 天 · 2027-01-06</span>
+          <span class="day-tags">
+            
+            
+          </span>
+          <button class="rc-btn js-day-check" data-day="15" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 16 天 · 2027-01-07</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 1,2,3,4</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="16" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 17 天 · 2027-01-08</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 5,6,7,8</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="17" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 18 天 · 2027-01-09</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 9,10,11,12</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="18" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 19 天 · 2027-01-10</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 13,14,15,16</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="19" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 20 天 · 2027-01-11</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 17,18,19,20</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="20" type="button">完成</button>
+        </div>
+        
+        <div class="day-row">
+          <span class="day-label">第 21 天 · 2027-01-12</span>
+          <span class="day-tags">
+            
+            <span class="tag review">复习 21,22,23</span>
+          </span>
+          <button class="rc-btn js-day-check" data-day="21" type="button">完成</button>
+        </div>
+        
+      </div>
+    </section>
+  </div>
+
+  <!-- 统计 -->
+  <div class="tab-panel" id="tab-stats" data-label="统计">
+    <div class="stat-grid">
+      <div class="stat"><b>1042</b><span>英文词数</span></div>
+      <div class="stat"><b>2</b><span>段落</span></div>
+      <div class="stat"><b>20</b><span>生词</span></div>
+      <div class="stat"><b>8</b><span>长难句</span></div>
+      <div class="stat"><b>8</b><span>结构部分</span></div>
+      <div class="stat"><b>23</b><span>背诵块</span></div>
+      <div class="stat"><b>20246</b><span>Tokens</span></div>
+      <div class="stat"><b>¥0.0329</b><span>本次费用</span></div>
+      <div class="stat"><b>51s</b><span>分析耗时</span></div>
+    </div>
+    <section class="card" style="margin-top:14px">
+      <h2 class="section">分阶段用量</h2>
+      <div class="table-scroll">
+        <table class="vocab-table">
+          <thead><tr><th>阶段</th><th>输入</th><th>输出</th><th>费用</th><th>结束原因</th></tr></thead>
+          <tbody>
+          
+            <tr>
+              <td>core</td>
+              <td>2093</td>
+              <td>3392</td>
+              <td>¥0.0089</td>
+              <td>stop</td>
+            </tr>
+          
+            <tr>
+              <td>translation:1</td>
+              <td>342</td>
+              <td>54</td>
+              <td>¥0.0004</td>
+              <td>stop</td>
+            </tr>
+          
+            <tr>
+              <td>translation:2</td>
+              <td>1556</td>
+              <td>1071</td>
+              <td>¥0.0037</td>
+              <td>stop</td>
+            </tr>
+          
+            <tr>
+              <td>language</td>
+              <td>1877</td>
+              <td>4528</td>
+              <td>¥0.0109</td>
+              <td>stop</td>
+            </tr>
+          
+            <tr>
+              <td>recitation</td>
+              <td>1758</td>
+              <td>3575</td>
+              <td>¥0.0089</td>
+              <td>stop</td>
+            </tr>
+          
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<div id="tip"></div>
+
+<script>
+(function () {
+  var VOCAB = {"v1": {"word": "go rogue", "note": "失控、叛变、行为脱离控制；go rogue 原指动物离群或人脱离组织自行其是，此处指 AI 脱离人类控制。", "difficulty": "★★☆", "para": 2}, "v2": {"word": "cataclysm", "note": "大灾难、剧变；常指自然或社会层面的毁灭性事件，比 disaster 更书面、更宏大。", "difficulty": "★★☆", "para": 2}, "v3": {"word": "punch a clock", "note": "打卡上班；punch a clock 是习语，指按考勤钟记录上下班时间，引申为“做有固定工时的受雇工作”。", "difficulty": "★★☆", "para": 2}, "v4": {"word": "copious", "note": "大量的、丰富的；常与 copious amounts of 搭配，书面语色彩强，此处带幽默意味。", "difficulty": "★★☆", "para": 2}, "v5": {"word": "recoil", "note": "退缩、反感、本能地抗拒；recoil from sth 表示对某事产生强烈抵触，此处为不及物用法。", "difficulty": "★★☆", "para": 2}, "v6": {"word": "toil", "note": "辛勤劳作、苦干；toil 强调长时间辛苦劳动，比 work 更带艰辛意味，可作动词或名词。", "difficulty": "★★☆", "para": 2}, "v7": {"word": "state-subsidised ease", "note": "国家补贴下的安逸生活；state-subsidised 为“国家补贴的”，ease 指舒适、无忧的状态，是《经济学人》常见的政策描写搭配。", "difficulty": "★★☆", "para": 2}, "v8": {"word": "bourgeois striving", "note": "中产阶级式的奋斗精神；bourgeois 指资产阶级/中产的，striving 指努力向上、追求成功的劲头，带社会学色彩。", "difficulty": "★★★", "para": 2}, "v9": {"word": "camaraderie", "note": "同志情谊、同事情谊；指群体成员间的亲密友好关系，常与 the camaraderie of 搭配。", "difficulty": "★★★", "para": 2}, "v10": {"word": "doux commerce", "note": "“温和的商业”（法语）；孟德斯鸠提出的概念，指商业交往使人学会体察他人需求，从而软化社会风气。", "difficulty": "★★★", "para": 2}, "v11": {"word": "crystal-ball gazers", "note": "预言家、预测者；crystal-ball gazer 字面为“盯着水晶球看的人”，带调侃意味，指做未来预测的人。", "difficulty": "★★☆", "para": 2}, "v12": {"word": "status-markers", "note": "地位标志物；指用来显示社会身份的稀缺物品或资格，如房产、俱乐部会员资格等。", "difficulty": "★★☆", "para": 2}, "v13": {"word": "guile", "note": "狡黠、机诈；指为达到目的而使用的巧妙欺骗手段，常与 charisma 并列描述人际竞争中的特质。", "difficulty": "★★★", "para": 2}, "v14": {"word": "intrigue", "note": "阴谋、密谋；此处指宫廷式的勾心斗角，与 backstabbing（背后捅刀）并列。", "difficulty": "★★☆", "para": 2}, "v15": {"word": "penury", "note": "贫困、赤贫；书面语，常与 opulence（富足）形成对比，构成修辞上的对照。", "difficulty": "★★★", "para": 2}, "v16": {"word": "opulence", "note": "富足、奢华；指财富充裕、生活豪华的状态，与 penury 构成反义对照。", "difficulty": "★★★", "para": 2}, "v17": {"word": "stigma", "note": "污名、耻辱标记；lose its stigma 表示“不再被视为不光彩”，是社会政策讨论中的高频词。", "difficulty": "★★☆", "para": 2}, "v18": {"word": "rekindle", "note": "重新点燃、重新唤起；常与 attachment/interest/relationship 搭配，表示恢复曾经的情感或联系。", "difficulty": "★★☆", "para": 2}, "v19": {"word": "upheaval", "note": "剧变、大动荡；technological upheavals 指技术带来的社会结构性剧变，是《经济学人》常用表达。", "difficulty": "★★☆", "para": 2}, "v20": {"word": "turbulent transition", "note": "动荡的过渡期；turbulent 指混乱不稳定的，transition 指转型过渡，常用于政策与改革语境。", "difficulty": "★★☆", "para": 2}};
+  var MATERIAL_ID = "2026-12-23_1538_Leaders-Robots-retirees-and-a-revolution_0e4405";
+  var DAY_TOTAL = 21;
+
+  // ── Tab 切换 ──
+  var tabBar = document.getElementById('tabBar');
+  function activateTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === id);
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === id);
+    });
+    try { if (history.replaceState) history.replaceState(null, '', '#' + id); } catch (e) {}
+    try { localStorage.setItem('economist-tab', id); } catch (e) {}
+  }
+  tabBar.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab-btn');
+    if (btn) activateTab(btn.getAttribute('data-tab'));
+  });
+  var initialTab = location.hash.slice(1);
+  if (!initialTab) { try { initialTab = localStorage.getItem('economist-tab'); } catch (e) {} }
+  if (!initialTab || !document.getElementById(initialTab)) initialTab = 'tab-summary';
+  activateTab(initialTab);
+
+  // ── 定位到段落并高亮 ──
+  function locatePara(index, vid) {
+    if (!index) return;
+    activateTab('tab-translation');
+    var card = document.getElementById('para-' + index);
+    if (!card) return;
+    card.classList.remove('zh-off');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('flash');
+    var hit = vid ? card.querySelector('[data-vid="' + vid + '"]') : null;
+    if (hit) hit.classList.add('hit');
+    setTimeout(function () {
+      card.classList.remove('flash');
+      if (hit) hit.classList.remove('hit');
+    }, 2000);
+  }
+  document.querySelectorAll('.vocab-row[data-para]').forEach(function (row) {
+    row.addEventListener('click', function () {
+      locatePara(row.getAttribute('data-para'), row.getAttribute('data-vid'));
+    });
+    row.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); row.click(); }
+    });
+  });
+  document.querySelectorAll('.ls-card[data-para], .fact-row[data-para]').forEach(function (el) {
+    el.addEventListener('click', function () { locatePara(el.getAttribute('data-para'), null); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+
+  // ── 译文开关 ──
+  var hideAll = false;
+  var toggleAll = document.getElementById('toggleAllZh');
+  toggleAll.addEventListener('click', function () {
+    hideAll = !hideAll;
+    document.querySelectorAll('.para-card').forEach(function (c) {
+      c.classList.toggle('zh-off', hideAll);
+    });
+    toggleAll.textContent = hideAll ? '显示译文' : '隐藏译文';
+  });
+  document.querySelectorAll('.js-toggle-zh').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.closest('.para-card').classList.toggle('zh-off');
+    });
+  });
+
+  // ── 生词 tooltip ──
+  var tip = document.getElementById('tip');
+  function hideTip() { tip.style.display = 'none'; }
+  function showTip(x, y, info) {
+    tip.innerHTML = '<div class="tip-word"></div><div class="tip-stars"></div><div class="tip-note"></div>';
+    tip.querySelector('.tip-word').textContent = info.word || '';
+    tip.querySelector('.tip-stars').textContent = info.difficulty || '';
+    tip.querySelector('.tip-note').textContent = info.note || '';
+    tip.style.display = 'block';
+    var r = tip.getBoundingClientRect();
+    var left = Math.min(Math.max(8, x - r.width / 2), window.innerWidth - r.width - 8);
+    var top = y + 14;
+    if (top + r.height > window.innerHeight - 8) top = y - r.height - 14;
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+  document.querySelectorAll('.para-en').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var span = e.target.closest('.w');
+      if (!span) return;
+      var info = VOCAB[span.getAttribute('data-vid')];
+      if (!info) return;
+      e.stopPropagation();
+      showTip(e.clientX, e.clientY, info);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#tip') && !e.target.closest('.w')) hideTip();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  // ── 背诵：翻译展开 / 遮住自测 ──
+  document.querySelectorAll('.js-toggle-chunk-zh').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = b.closest('.rc-chunk');
+      card.classList.toggle('zh-on');
+      b.textContent = card.classList.contains('zh-on') ? '隐藏翻译' : '显示翻译';
+    });
+  });
+  document.querySelectorAll('.js-blank').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.closest('.rc-chunk').classList.toggle('blanked');
+    });
+  });
+
+  // ── 每日打卡（localStorage）──
+  var STORE_KEY = 'economist-recite-' + MATERIAL_ID;
+  function loadDone() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function saveDone(arr) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function renderProgress() {
+    var done = loadDone();
+    var pct = DAY_TOTAL ? Math.round(done.length / DAY_TOTAL * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var text = document.getElementById('progressText');
+    if (fill) fill.style.width = pct + '%';
+    if (text) text.textContent = done.length + ' / ' + DAY_TOTAL + ' 天';
+    document.querySelectorAll('.js-day-check').forEach(function (b) {
+      var on = done.indexOf(parseInt(b.getAttribute('data-day'), 10)) !== -1;
+      b.classList.toggle('done', on);
+      b.textContent = on ? '已完成' : '完成';
+    });
+  }
+  document.querySelectorAll('.js-day-check').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var day = parseInt(b.getAttribute('data-day'), 10);
+      var done = loadDone();
+      var i = done.indexOf(day);
+      if (i === -1) done.push(day); else done.splice(i, 1);
+      saveDone(done);
+      renderProgress();
+    });
+  });
+  renderProgress();
+})();
+</script>
+</body>
+</html>
